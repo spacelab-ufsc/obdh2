@@ -96,4 +96,33 @@ int reps_get_current(reps_hk_current_e which, sl_reps_current_t *data){
     return 0;
 }   
 
+int eps_get_data(reps_data_t *data){
+    int err = -1;
+
+    if (reps_is_open)
+    {
+        int err_drv = sl_reps_read_data(reps_config, data);
+
+        if (err_drv == 0)
+        {
+            err = 0;
+        }
+        else
+        {
+            sys_log_print_event_from_module(SYS_LOG_ERROR, REPS_MODULE_NAME, "Error reading the data! (error ");
+            sys_log_print_int(err_drv);
+            sys_log_print_msg(")");
+            sys_log_new_line();
+        }
+    }
+    else
+    {
+        sys_log_print_event_from_module(SYS_LOG_ERROR, REPS_MODULE_NAME, "Error reading the data! No initialized driver!");
+        sys_log_new_line();
+    }
+
+    return err;
+}
+
+
 /** \} End of reps group */

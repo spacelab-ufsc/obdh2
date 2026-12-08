@@ -51,6 +51,8 @@ int reps_get_voltage(reps_hk_voltage_e which, uint16_t *data);
 
 int reps_get_current(reps_hk_current_e which, uint16_t *data);
 
+int eps_get_data(reps_data_t *data);
+
 
 #endif /* REPS_H_ */
 

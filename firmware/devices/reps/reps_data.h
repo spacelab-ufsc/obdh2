@@ -40,7 +40,9 @@
 
 #include <stdint.h>
 
-#include <drivers/sl_eps2/sl_eps2.h>
+#include <drivers/sl_reps/sl_reps.h>
+
+typedef sl_reps_hk_data_t reps_data_t;
 
 typedef enum reps_hk_current_e{
     REPS_HK_CURRENT_VBUS_BK5V0 = 0,

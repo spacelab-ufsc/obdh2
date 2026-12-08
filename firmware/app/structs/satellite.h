@@ -47,6 +47,7 @@
 #include <drivers/edc/edc.h>
 #include <devices/ttc/ttc_data.h>
 #include <devices/antenna/antenna_data.h>
+#include <devices/reps/reps.h>
 
 #include "obdh_data.h"
 
@@ -222,6 +223,11 @@ typedef struct
     edc_telemetry_t *c_edc;     /**< Pointer to the active EDC telemetry data. */
 } payload_state_t;
 
+typedef struct{
+    sys_time_t timestamp;
+    reps_data_t data;
+}reps_telemetry_t;
+
 /**
  * \brief Satellite data.
  */
@@ -236,6 +242,7 @@ typedef struct
     edc_telemetry_t edc_1;          /**< EDC 1 telemetry. */
     payload_telemetry_t payload_x;  /**< Payload-X telemetry. */
     payload_state_t state;          /**< Payload state. */
+    reps_telemetry_t reps;          /**< REPS telemetry. */
 } sat_data_t;
 
 /**
